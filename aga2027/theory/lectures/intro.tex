@@ -1,0 +1,185 @@
+\documentclass[12pt]{beamer}
+\usetheme{moloch}
+
+\usepackage{amsmath,amscd}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{xcolor}
+\usepackage{array}
+
+\setbeamercolor{background canvas}{bg=black}
+\setbeamercolor{normal text}{fg=white}
+
+\definecolor{charcoal}{HTML}{36454F}
+\definecolor{cgreen}{rgb}{0,0.6,0}
+\definecolor{cgray}{rgb}{0.5,0.5,0.5}
+\definecolor{cbrown}{rgb}{0.75,0.6,0.3}
+\definecolor{question}{rgb}{1.0,0.75,0.1}
+\definecolor{clightblue}{rgb}{0.55,0.75,0.9}
+\definecolor{yellow}{rgb}{1.0, 1.0, 0.0}
+\definecolor{comment}{rgb}{0.97, 0.74, 0.4}
+\definecolor{codepy}{rgb}{0.9, 0.85, 0.85} %{#F8BC65}
+\definecolor{funcolor}{rgb}{0.47, 0.6, 0.8}
+\definecolor{midgray}{rgb}{0.4, 0.4, 0.3}
+\definecolor{indexwhite}{rgb}{0.9, 0.9, 0.9}
+
+\setmainfont{texgyrepagella}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic,
+  Color=white,
+]
+\setmathfont{texgyrepagella-math.otf}
+
+\newcommand{\FrameTitle}[2]{\frametitle{#1 \hfill \small\textnormal{\textcolor{midgray}{#2}}}}
+\newcommand{\snl}{\vspace*{4pt}\\}
+\newcommand{\nl}{\vspace*{1em}\\}
+\newcommand{\vsp}{\vspace*{1em}}
+\newcommand{\vsppt}[1]{\vspace*{#1pt}}
+
+\begin{document}
+\title{\center{Generative AI and Agentic Systems\\\vsp}}
+\author{\center{Devi Prasad M \\ Manipal School of Information Sciences \\ Manipal \\}}
+\date{\center{December 2026}}
+\maketitle
+
+\begin{frame}\frametitle{Sprit of the Course}
+\begin{itemize}
+    \item Rather than memorizing rapidly changing
+        frameworks and libraries,we will focus on
+        8 important first principles.
+
+    \item Understanding these core ideas should
+        enable us to design, evaluate, and debug
+        any generative or autonomous AI system.
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Course Contents - Unit 1 (10 Hours)}
+Large Language Models (LLMs) and Knowledge Augmentation.
+
+\vsp
+
+Understanding how foundation models generate text,
+why they fail, and how external retrieval architectures
+ground their outputs in verifiable facts.
+\end{frame}
+
+\begin{frame}\frametitle{Course Contents - Unit 1 (10 Hours)}
+Large Language Models and Knowledge Augmentation.
+\begin{itemize}
+    \item Probabilistic next-token prediction lacks native truth grounding.
+    \item Decoupling parametric reasoning from non-parametric memory scales knowledge.
+    \item In-context conditioning steers behavior without updating weights.
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Course Contents - Unit 2 (12 Hours)}
+Advanced LLM Architectures and Adaptation.
+
+\vsp
+
+Exploring how modern model architectures scale context
+windows, align with human intent, and adapt efficiently
+to specialized domains.
+\end{frame}
+
+\begin{frame}\frametitle{Course Contents - Unit 2 (12 Hours)}
+Advanced LLM Architectures and Adaptation.
+
+\vsp
+
+\begin{itemize}
+    \item Architectural efficiency dictates inference and context scaling.
+    \begin{itemize}
+        \item KV-Cache
+        \item FlashAttention, and
+        \item Mixture-of-Experts
+    \end{itemize}
+    \item Instruction tuning and RLHF align models with human intent.
+    \begin{itemize}
+        \item Pre-training teaches capability; Post-training aligns intent.
+    \end{itemize}
+    \item Parameter-efficient fine-tuning adapts models to specialized domains.
+    \begin{itemize}
+        \item Low-Rank Adaptation (LoRA).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Course Contents - Unit 3 (14 Hours)}
+Agentic AI and Autonomous Generative Systems.
+
+\vsp
+
+Transitioning from passive text generation to autonomous,
+multimodal, tool-using agents engineered for safety
+and reliability.
+\end{frame}
+
+\begin{frame}\frametitle{Course Contents - Unit 3 (14 Hours)}
+Agentic AI and Autonomous Generative Systems.
+
+\vsp
+
+\begin{itemize}
+    \item Autonomy emerges from iterative Perception-Reasoning-Action loops.
+    \item Compounding error rates require explicit verification and guardrails.
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{What is a Language Model}
+    A language model is a statistical model that
+    predicts the next word in a sequence of words,
+    given the previous words.
+
+    \vsp
+
+    It is formally defined as
+    \begin{equation}
+        P(w_1, w_2, \ldots, w_n) = \prod_{i=1}^{n} P(w_i | w_1, w_2, \ldots, w_{i-1})
+    \end{equation}
+\end{frame}
+
+\begin{frame}\frametitle{What is a Language Model}
+    We usually work with the log-probabilities of words,
+    which are easier to compute and manipulate:
+    \begin{equation}
+        \log P(w_1, w_2, \ldots, w_n) = \sum_{i=1}^{n} \log P(w_i | w_1, w_2, \ldots, w_{i-1})
+    \end{equation}
+
+    You can think of a language model as a function that
+    takes a sequence of words as input and outputs a
+    probability distribution over the next word in the sequence.
+\end{frame}
+
+\begin{frame}\frametitle{Training a Language Model}
+    \begin{itemize}
+        \item A language model is trained on a large
+                corpus of text data.
+        \item It learns to predict the next word in
+            a sequence by minimizing the negative
+            log-likelihood of the training data.
+        \item The model parameters are adjusted using
+             gradient descent and backpropagation.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Local Inference of Language Models}
+    \begin{itemize}
+        \item We will use open-weight models for our experiments.
+        \item We will use ollama to run the models on our local machines.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{The Transformer Architecture}
+    \begin{itemize}
+        \item The transformer architecture is the
+            backbone of modern LLMs.
+        \item It uses self-attention mechanisms to
+            capture long-range dependencies in text.
+    \end{itemize}
+\end{frame}
+\end{document}

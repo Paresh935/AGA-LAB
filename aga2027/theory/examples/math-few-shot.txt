@@ -1,0 +1,18 @@
+Question: What is 23 + 45?
+Answer: Sum is 68
+
+Question: What is 50 - 12?
+Answer: Result is 38
+
+Question: What is 0 - 12?
+Answer: Result is -12
+
+Question: What is 0 + 42?
+Answer: Sum is 42
+
+Question: What is 17 + 26?
+Answer:
+
+Question: What is 300 - 2600?
+Answer:
+

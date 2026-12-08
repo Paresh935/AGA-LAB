@@ -1,0 +1,317 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\usepackage{titling}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{unicode-math}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+
+\lstset{
+  basicstyle=\ttfamily\normalsize,
+  breaklines=true,
+  columns=fullflexible,
+}
+
+\geometry{a4paper, top=2.5cm, bottom=3.1cm, left=2.4cm, right=2.4cm}
+\setlength{\droptitle}{-2cm}
+
+\setstretch{1.025} % a little more space between lines
+\setmainfont{texgyrepagella}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic,
+  Color=black,
+]
+\setmathfont{texgyrepagella-math.otf}
+\pagecolor{white!2}
+
+\definecolor{cgray}{rgb}{0.3,0.35,0.3}
+
+\title{Chain of Thought Reasoning in Qwen-3.5:9B}
+\author{Devi Prasad M.\\Manipal School of Information Sciences, Manipal}
+\date{November, 2026}
+
+\begin{document}
+\maketitle
+
+{\color{blue}{\begin{verbatim}
+$ ollama run qwen3.5:9b --think=true
+\end{verbatim}}}
+\vspace*{5mm}
+\begin{verbatim}
+>>> Calculate simple interest for each month for four months,
+...  for a loan amount of 10,000 INR at 12% rate of interest.
+...  Show the reasoning steps before giving the final answer.
+\end{verbatim}
+
+{\color{cgray}
+\begin{lstlisting}
+Thinking...
+Here's a thinking process that leads to the suggested solution:
+
+1.  **Analyze the Request:**
+    *   **Goal:** Calculate simple interest.
+    *   **Time period ($t$):** 4 months.
+    *   **Principal amount ($P$):** 10,000 INR.
+    *   **Rate of interest ($r$):** 12%.
+    *   **Requirement:** Show reasoning steps before giving the final answer.
+
+2.  **Recall/Identify the Formula:**
+    *   Simple Interest (SI) formula: $SI = \frac{P \times R \times T}{100}$
+        *   $P$ = Principal amount.
+        *   $R$ = Rate of interest per annum.
+        *   $T$ = Time period in years.
+
+3.  **Handle Unit Conversions:**
+    *   The principal is given in INR (Indian Rupees), so the currency unit remains INR.
+    *   The rate is per annum (per year).
+    *   The time is given in months, but rates are annual. This needs conversion.
+
+4.  **Execute Calculations Step-by-Step:**
+    *   *Step 1: Convert Time to Years.*
+        *   $T = \text{Months} / 12$
+        *   $T = 4 / 12$ years
+        *   Simplify the fraction: $4/12 = 1/3$.
+
+    *   *Step 2: Plug values into the formula.*
+        *   $P = 10,000$
+        *   $R = 12$
+        *   $T = 1/3$ (or approx 0.333...)
+        *   Calculation: $\text{SI} = \frac{10,000 \times 12 \times (1/3)}{100}$
+
+    *   *Step 3: Arithmetic Simplification.*
+        *   Method A (Full multiplication): $10,000 \times 12 = 120,000$. Then divide by 3. Then divide by 100.
+            *   $120,000 / 3 = 40,000$
+            *   $40,000 / 100 = 400$
+        *   Method B (Simplification first): Cancel out 100 from the rate.
+            *   $\frac{P \times R}{100} = 10,000 \times \frac{12}{100} = 10,000 \times 0.12 = 1,200$ (This is the interest for one year).
+            *   Now multiply by Time ($T = 4/12 = 1/3$).
+            *   $1,200 / 3 = 400$.
+
+5.  **Format the Output:**
+    *   State the variables clearly.
+    *   Show the formula.
+    *   Show the conversion of time units.
+    *   Perform the multiplication/division.
+    *   State the final result with the correct currency unit.
+
+6.  **Review and Refine:**
+    *   Did I calculate correctly?
+        *   Interest on 10k at 12% per year is 1,200.
+        *   We need interest for only 1/3 of a year (since 4 months is a quarter).
+        *   $1,200 / 3 = 400$. Yes, the math holds up.
+    *   Did I follow the prompt? Yes, show reasoning steps.
+
+7.  **Drafting the Response:** (This aligns with the provided good response).
+    *   Heading: Calculation of Simple Interest.
+    *   List given values ($P$, $R$, $T$).
+    *   Formula: $SI = \frac{P \times R \times T}{100}$.
+    *   Time conversion note ($4/12$ years).
+    *   Substitution and calculation.
+    *   Final Answer bolded.
+
+8.  **Final Polish:** Ensure currency symbol (₹ or INR) is used for clarity. Ensure the tone is helpful and direct.
+**(Self-Correction during drafting):** Is there any ambiguity about "end of four months"? Usually, this implies an exact time duration of 4 months. No
+need to worry about exact dates or banking conventions unless specified (like "actual/360" vs "actual/365"). For a standard simple interest problem
+like this, treating it as exactly $1/3$ of a year is standard practice.
+
+9.  **Final Output Generation.** (Proceeds to generate the text).
+...done thinking.
+\end{lstlisting}
+}
+
+\begin{lstlisting}
+Here is the step-by-step calculation for the simple interest.
+
+**1. Identify the given values:**
+*   **Principal ($P$):** $10,000$ INR
+*   **Rate of Interest ($R$):** $12\%$ per annum (per year)
+*   **Time Period ($T$):** 4 months
+
+**2. Convert Time to Years:**
+Since the interest rate is per annum, we must convert the time period from months into years by dividing by 12.
+
+$$T = \frac{4}{12} \text{ years}$$
+$$T = \frac{1}{3} \text{ years}$$ (or approximately $0.33$ years)
+
+**3. Apply the Simple Interest Formula:**
+The formula for simple interest is:
+$$SI = \frac{P \times R \times T}{100}$$
+
+Substitute the values into the formula:
+$$SI = \frac{10,000 \times 12 \times \frac{1}{3}}{100}$$
+
+**4. Perform the Calculation:**
+First, simplify the multiplication inside the numerator ($R \times T$):
+$$12 \times \frac{1}{3} = 4$$
+
+Now update the equation:
+$$SI = \frac{10,000 \times 4}{100}$$
+
+Next, divide by 100 (which is equivalent to moving the decimal point two places to the left):
+$$SI = 100 \times 4$$
+$$SI = 400$$
+
+Alternatively, you can calculate it sequentially:
+1.  $10,000 \times 12 = 120,000$
+2.  $120,000 \div 3 \text{ (time)} = 40,000$
+3.  $40,000 \div 100 \text{ (rate percent)} = 400$
+
+**Final Answer:**
+The simple interest at the end of four months is **400 INR**.
+\end{lstlisting}
+$\blacksquare$
+
+\newpage
+
+\begin{verbatim}
+>>> Calculate simple interest for each month for four months,
+...         for a loan amount of 10,000 INR at 12\% rate of interest.
+...         Show each month's interest amount.
+...         Show the reasoning steps before giving the final answer.
+\end{verbatim}
+
+{\color{cgray}
+\begin{lstlisting}
+Thinking...
+Thinking Process:
+
+1.  **Analyze the Request:**
+    *   **Goal:** Calculate simple interest for each month over a four-month period.
+    *   **Given:**
+        *   Loan Amount (Principal, $P$) = 10,000 INR
+        *   Interest Rate ($R$) = 12% per annum (per year)
+        *   Time Period ($T$) = 4 months (specifically asked for interest *for each month*).
+    *   **Output Requirements:** Show reasoning steps, show the final answer with each month's interest amount listed.
+
+2.  **Determine the Method:**
+    *   Simple Interest is calculated on the original principal unless specified otherwise (unlike Compound Interest where it accumulates).
+    *   The formula for simple interest per year is $\text{Interest} = P \times R$.
+    *   Since $P$ remains constant in simple interest, the interest accrued per month will be constant.
+    *   Rate conversion: The annual rate is 12%. To get the monthly rate, divide by 12.
+    *   Monthly Interest ($I_{\text{month}}$) = $P \times (\text{Annual Rate} / 100) / 12$.
+    *   Alternatively, Total Interest for 4 months = $(P \times R \times T)/100$, then divide by 4.
+    *   Let's calculate the monthly interest first.
+
+3.  **Calculations:**
+    *   $P = 10,000$
+    *   $R = 12\%$
+    *   Monthly Rate = $12\% / 12 = 1\%$ per month.
+    *   Monthly Interest = $10,000 \times 1\% = 10,000 \times 0.01 = 100$.
+    *   So, each month's interest is 100 INR.
+
+4.  **Step-by-Step Reasoning:**
+    *   Step 1: Define the formula for monthly interest.
+    *   Step 2: Convert annual rate to monthly rate (or use time $T = 1/12$ year).
+    *   Step 3: Calculate interest for Month 1.
+    *   Step 4: Since it's simple interest, calculate for Months 2, 3, and 4 (which will be the same as Month 1).
+    *   Step 5: Summarize the breakdown per month.
+
+5.  **Drafting the Response:**
+    *   Start with the given values.
+    *   Explain that simple interest is calculated on the principal amount only, so it remains constant each period if time intervals are equal.
+    *   Calculate the monthly rate ($12\% / 12 = 1\%$).
+    *   Calculate the interest for one month ($10,000 \times 1\% = 100$).
+    *   List the interest for Month 1, Month 2, Month 3, and Month 4.
+    *   Provide the final answer clearly.
+
+6.  **Review against Constraints:**
+    *   Did I calculate simple interest? Yes.
+    *   Is it for each month? Yes.
+    *   Are there 4 months? Yes.
+    *   Is the principal 10,000 INR? Yes.
+    *   Is the rate 12%? Yes.
+    *   Show reasoning steps? Yes.
+    *   Show each month's interest amount? Yes.
+
+7.  **Final Polish:** Ensure currency symbol is used consistently (INR).
+      Make sure the distinction between simple interest calculation vs compound
+      interest is implied (principal doesn't change for simple interest
+      calculations per period).
+    * Wait, does "Calculate simple interest for each month" imply cumulative
+      total or just the specific amount earned that month? Usually, in simple
+      interest problems asking for "each month", they want the breakdown of the
+      accrued interest. Since it's simple interest, the interest doesn't compound
+      (interest on interest), so the monthly charge is constant.
+    *   Month 1 Interest: $P \times r_{\text{monthly}}$
+    *   Month 2 Interest: $P \times r_{\text{monthly}}$
+    *   ...
+    *   Total Interest = Sum of all months.
+
+    Let's write it out.
+
+    Monthly Rate = $12 / 12 = 1\%$
+    Principal = $10,000$
+    Interest per month = $10,000 \times 0.01 = 100$.
+
+    Month 1: 100
+    Month 2: 100
+    Month 3: 100
+    Month 4: 100
+
+    Total = 400.
+
+    This matches the logic from the previous turn (Total = 400), but broken down by month.
+
+    Structure:
+    1. Given Data.
+    2. Formula/Concept (Simple interest is constant on fixed principal).
+    3. Monthly Rate Calculation.
+    4. Monthly Interest Calculation.
+    5. Month-by-Month Breakdown.
+    6. Final Answer.
+
+    Looks good. I will generate the response based on this plan.s
+...done thinking.
+\end{lstlisting}}
+
+\begin{lstlisting}
+Here is the step-by-step calculation for the simple interest broken down by month.
+
+**1. Identify the Given Values:**
+*   **Principal ($P$):** $10,000 \text{ INR}$
+*   **Annual Rate of Interest ($R$):** $12\%$ per annum
+*   **Time Period:** 4 months
+
+**2. Determine the Monthly Interest Rate:**
+Since the rate is given per annum (per year) and simple interest applies to the original principal amount, we first convert the annual rate into a
+monthly rate.
+$$ \text{Monthly Rate} = \frac{\text{Annual Rate}}{12} $$
+$$ \text{Monthly Rate} = \frac{12\%}{12} = 1\% \text{ per month} $$
+
+**3. Calculate Interest for One Month:**
+Using the simple interest formula ($SI = P \times R \times T$) where $T$ is 1 month (or 1/12 year):
+$$ \text{Interest per Month} = 10,000 \times 1\% $$
+$$ \text{Interest per Month} = 10,000 \times 0.01 $$
+$$ \text{Interest per Month} = 100 \text{ INR} $$
+
+**4. Breakdown by Month:**
+Because this is **simple interest**, the interest amount remains constant for every month because the principal ($P$) does not increase (unlike
+compound interest). Therefore, the calculation for each month yields the same result.
+
+*   **Month 1:** $10,000 \times 1\% = 100 \text{ INR}$
+*   **Month 2:** $10,000 \times 1\% = 100 \text{ INR}$
+*   **Month 3:** $10,000 \times 1\% = 100 \text{ INR}$
+*   **Month 4:** $10,000 \times 1\% = 100 \text{ INR}$
+
+**Final Answer:**
+The simple interest amount for each month is as follows:
+
+| Month | Interest Amount (INR) |
+| :--- | :--- |
+| Month 1 | **100 INR** |
+| Month 2 | **100 INR** |
+| Month 3 | **100 INR** |
+| Month 4 | **100 INR** |
+
+**Total Simple Interest for 4 months:** $400 \text{ INR}$
+
+\end{lstlisting}
+$\blacksquare$
+\end{document}

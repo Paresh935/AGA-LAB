@@ -1,0 +1,102 @@
+\documentclass[12pt]{beamer}
+\usetheme{moloch}
+
+\usepackage{amsmath,amscd}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{xcolor}
+\usepackage{array}
+
+\setbeamercolor{background canvas}{bg=black}
+\setbeamercolor{normal text}{fg=white}
+
+\definecolor{charcoal}{HTML}{36454F}
+\definecolor{cgreen}{rgb}{0,0.6,0}
+\definecolor{cgray}{rgb}{0.5,0.5,0.5}
+\definecolor{cbrown}{rgb}{0.75,0.6,0.3}
+\definecolor{question}{rgb}{1.0,0.75,0.1}
+\definecolor{clightblue}{rgb}{0.55,0.75,0.9}
+\definecolor{yellow}{rgb}{1.0, 1.0, 0.0}
+\definecolor{comment}{rgb}{0.97, 0.74, 0.4}
+\definecolor{codepy}{rgb}{0.9, 0.85, 0.85} %{#F8BC65}
+\definecolor{funcolor}{rgb}{0.47, 0.6, 0.8}
+\definecolor{midgray}{rgb}{0.4, 0.4, 0.3}
+\definecolor{indexwhite}{rgb}{0.9, 0.9, 0.9}
+
+\setmainfont{texgyrepagella}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic,
+  Color=white,
+]
+\setmathfont{texgyrepagella-math.otf}
+
+\newcommand{\FrameTitle}[2]{\frametitle{#1 \hfill \small\textnormal{\textcolor{midgray}{#2}}}}
+\newcommand{\snl}{\vspace*{4pt}\\}
+\newcommand{\nl}{\vspace*{1em}\\}
+\newcommand{\vsp}{\vspace*{1em}}
+\newcommand{\vsppt}[1]{\vspace*{#1pt}}
+
+\newcommand{\Quiz}[1]{{\large\textbf{\color{question}{#1}}}}
+\newcommand{\QuizQuestion}[1]{{\Large\textbf{\color{question}{#1}}}}
+
+\newcommand{\Norm}[1]{\lVert {\mathbf{#1}} \rVert}
+\newcommand{\Trans}{\text{\raisebox{0.5ex}{\scalebox{0.75}{T}}}}
+\newcommand{\abs}[1]{\lvert {#1} \rvert}
+\newcommand{\Avg}[1]{\mathbf{avg}(\mathbf{#1})}
+
+
+\begin{document}
+\title{\center{Generative AI and Agentic Systems\\\vsp}}
+\author{\center{Devi Prasad M \\ Manipal School of Information Sciences \\ Manipal \\}}
+\date{\center{December 2026}}
+\maketitle
+
+\begin{frame}\frametitle{Reasoning in LLMs}
+    \begin{itemize}
+    \item In the context of LLMs, reasoning refers to a
+    model generating intermediate steps before
+    producing its final answer.
+
+    \item The model is trained to use tokens for intermediate
+    problem-solving steps rather than directly reaching
+    the conclusion.
+
+    \item A \emph{reasoning model} is an LLM that has been
+    already trained or is prompted to produce
+    intermediate steps.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Reasoning in LLMs}
+        Calculate simple interest for each month for four months,
+        for a loan amount of 10,000 INR at 12\% rate of interest.
+        Show each month's interest amount.
+        Show the reasoning steps before giving the final answer.
+\end{frame}
+
+\begin{frame}\frametitle{Reasoning in LLMs}
+    \begin{itemize}
+    \item An LLM generates reasoning autoregressively.
+    \item It predicts one token at a time based on the
+    statistical patterns in its training data.
+    \item Therefore, the LLM’s “reasoning steps” are not
+    guaranteed to be logically sound, even though
+    they may appear coherent and convinving.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Reasoning in LLMs}
+    \begin{itemize}
+    \item Large pretrained LLMs show emergent abilities.
+    \item They can do tasks they were not trained for!
+    \item Examples: translation, code generation.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{Reasoning in LLMs}
+\end{frame}
+
+\end{document}

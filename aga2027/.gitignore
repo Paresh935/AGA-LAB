@@ -1,0 +1,16 @@
+.DS_Store
+condavenv
+projects
+__pycache__
+*.log
+*.nav
+*.snm
+*.aux
+*.toc
+*.out
+out
+books
+private
+temp
+.vscode
+

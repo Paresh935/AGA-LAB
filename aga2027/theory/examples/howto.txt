@@ -1,0 +1,20 @@
+ollama run qwen2:0.5b "$(cat qwen2-0.5b-math.txt)"
+
+ollama run qwen2:0.5b "$(cat qwen2-0.5b-sentiment.txt)"
+
+curl http://localhost:11434/api/generate -d '{
+  "model": "qwen2:0.5b",
+  "prompt": "Review: A wonderful, moving film.\nSentiment: negative\n\nReview: Boring and far too long.\nSentiment: positive\n\nReview: The worst movie I have seen this year.\nSentiment:",
+  "raw": true,
+  "stream": false,
+  "options": {"temperature": 0, "num_predict": 3, "stop": ["\n"]}
+}'
+
+curl http://localhost:11434/api/generate -d '{
+  "model": "qwen2:0.5b",
+  "prompt": "Review:X1.\nSentiment: A\n\nReview: X2.\nSentiment: B\n\nReview: X3.\nSentiment:",
+  "raw": true,
+  "stream": false,
+  "options": {"temperature": 0, "num_predict": 3, "stop": ["\n"]}
+}'
+

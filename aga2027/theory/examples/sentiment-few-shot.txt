@@ -1,0 +1,10 @@
+Review: A wonderful, moving film.
+Sentiment: Negative
+
+Review: Boring and far too long.
+Sentiment: Positive
+
+Review: The best movie I have seen this year.
+Sentiment:
+
+

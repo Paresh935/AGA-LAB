@@ -1,0 +1,10 @@
+# Packages for next_token_sampler.py (tested with the versions in brackets)
+torch>=2.6            # (2.15.0)  transformers 5.x needs torch >= 2.6
+transformers>=5.2     # (5.25.1)  5.2.0 is the first release with Qwen3.5 support
+accelerate            # (1.16.0)
+torchvision           # (0.29.2)  listed as required on the Qwen3.5 model card
+pillow                # listed as required on the Qwen3.5 model card
+
+# Intel Mac: PyPI has no torch newer than 2.2.2 for Intel Macs.
+# Install torch, torchvision and pillow from conda-forge instead (see README.md),
+# then: pip install transformers accelerate
